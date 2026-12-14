@@ -1,0 +1,46 @@
+﻿Клас;Метод;v1;v2;Перехід
+AvailabilityTest;bookBackToBackRegistersSecondStay;Failed (1 E з 1);Passed (1);Failed → Passed: кандидат Verified
+AvailabilityTest;bookRegistersStay;Passed (1);Passed (1);Passed → Passed
+AvailabilityTest;cancellationFeeAtBoundaries;Failed (1 F з 7);Failed (1 F з 7);Failed → Failed: кандидат Reopened
+AvailabilityTest;checkInOnPreviousGuestCheckOutDayIsAllowed;Failed (1 F з 1);Passed (1);Failed → Passed: кандидат Verified
+AvailabilityTest;checkOutOnNextGuestCheckInDayIsAllowed;Failed (1 F з 1);Passed (1);Failed → Passed: кандидат Verified
+AvailabilityTest;freeCancellationRefundsEverything;Passed (1);Passed (1);Passed → Passed
+AvailabilityTest;identicalIntervalIsNotAvailable;Passed (1);Passed (1);Passed → Passed
+AvailabilityTest;intervalCoveringExistingStayIsNotAvailable;Passed (1);Passed (1);Passed → Passed
+AvailabilityTest;intervalInsideExistingStayIsNotAvailable;Passed (1);Passed (1);Passed → Passed
+AvailabilityTest;invalidIntervalThrows;Passed (1);Passed (1);Passed → Passed
+AvailabilityTest;negativeTotalThrows;Passed (1);Passed (1);Passed → Passed
+AvailabilityTest;otherRoomIsAvailable;Passed (1);Passed (1);Passed → Passed
+AvailabilityTest;overlappingBookingIsRejected;Passed (1);Passed (1);Passed → Passed
+AvailabilityTest;partialOverlapFromLeftIsNotAvailable;Passed (1);Passed (1);Passed → Passed
+AvailabilityTest;refundAtBoundaries;Failed (1 F з 7);Failed (1 F з 7);Failed → Failed: кандидат Reopened
+BookingContactsTest;invalidEmailIsRejected;Passed (7);Passed (7);Passed → Passed
+BookingContactsTest;nullContactsAreRejected;Passed (1);Passed (1);Passed → Passed
+BookingContactsTest;phoneFormatAtBoundaries;Passed (6);Passed (6);Passed → Passed
+BookingContactsTest;validEmailIsAccepted;Passed (3);Passed (3);Passed → Passed
+BookingContactsTest;validateAddsContactErrors;Passed (1);Passed (1);Passed → Passed
+BookingValidatorTest;checkInBeforeTodayIsRejected;Failed (2 F з 3);Failed (2 F з 3);Failed → Failed: кандидат Reopened
+BookingValidatorTest;checkInTodayOrLaterIsAccepted;Passed (2);Passed (2);Passed → Passed
+BookingValidatorTest;checkOutNotAfterCheckInIsRejected;Passed (3);Passed (3);Passed → Passed
+BookingValidatorTest;guestsAreAllowedFromOneToCapacity;Passed (6);Passed (6);Passed → Passed
+BookingValidatorTest;nightsAreAllowedFromOneToThirty;Failed (1 F з 6);Passed (6);Failed → Passed: кандидат Verified
+BookingValidatorTest;severalViolationsAreAllReported;Passed (1);Passed (1);Passed → Passed
+BookingValidatorTest;validBookingHasNoErrors;Passed (1);Passed (1);Passed → Passed
+PriceCalculatorSeasonTest;seasonAndWeekendCombine;Failed (4 F з 6);Failed (3 F з 6);Failed → Failed: кандидат Reopened
+PriceCalculatorSeasonTest;seasonFactorAtBoundaries;Passed (22);Failed (2 F з 22);Passed → Failed: РЕГРЕСІЯ, новий дефект
+PriceCalculatorSeasonTest;totalAcrossSeasonBoundaryAugustToSeptember;Passed (1);Passed (1);Passed → Passed
+PriceCalculatorSeasonTest;totalAcrossSeasonBoundaryMayToJune;Failed (1 F з 1);Passed (1);Failed → Passed: кандидат Verified
+PriceCalculatorSeasonTest;weekendNightsAreFridayAndSaturday;Failed (2 F з 7);Passed (7);Failed → Passed: кандидат Verified
+PriceCalculatorSeasonTest;weekendSurchargeAppliedOnFridayAndSaturdayOnly;Failed (2 F з 4);Passed (4);Failed → Passed: кандидат Verified
+PriceCalculatorTotalTest;nightPriceAppliesSeasonFactorWithTwoDecimals;Passed (5);Passed (5);Passed → Passed
+PriceCalculatorTotalTest;nightPriceRejectsNonPositiveBase;Passed (3);Passed (3);Passed → Passed
+PriceCalculatorTotalTest;nightPriceRejectsNullBase;Passed (1);Passed (1);Passed → Passed
+PriceCalculatorTotalTest;nightPriceRoundsHalfUp;Failed (1 F з 1);Passed (1);Failed → Passed: кандидат Verified
+PriceCalculatorTotalTest;nightPriceWeekendSurchargeHasScaleTwo;Passed (1);Passed (1);Passed → Passed
+PriceCalculatorTotalTest;totalAlwaysHasScaleTwo;Passed (1);Passed (1);Passed → Passed
+PriceCalculatorTotalTest;totalAppliesLongStayDiscountFromSevenNights;Passed (2);Passed (2);Passed → Passed
+PriceCalculatorTotalTest;totalDiscountRoundsHalfUp;Passed (2);Passed (2);Passed → Passed
+PriceCalculatorTotalTest;totalRejectsCheckOutNotAfterCheckIn;Passed (1);Passed (1);Passed → Passed
+PriceCalculatorTotalTest;totalRejectsNonPositiveBase;Passed (2);Passed (2);Passed → Passed
+ExampleTest;twoWeekdayNightsRegularSeason;Passed (1);Passed (1);Passed → Passed
+ExampleTest;validBookingHasNoErrors;Passed (1);Passed (1);Passed → Passed
