@@ -2,7 +2,7 @@
 
 Автор: Бєлянцева А. (ІТ) · Задачі 8.3 (розд. 5), 8.4 (розд. 6–7) · Стан: 14.12.2026 (статуси затверджено КТ 14.12.2026) · Рецензія — Чаплюк Д. (9.1)
 Джерела чисел: `docs/sprint5/regression-log.xlsx` (журнал), GitHub Issues (трекер), `surefire-summary-v2.md`, `surefire-compare.md`, `ui-regression.md`, `dossier-v4-automation.md`.
-Рецензія 9.1 (Чаплюк Д., 14.12.2026): виправлено А3 (колонка «Вимога»), А4 (приклад повного звіту — 5.4), А5 (позначення пріоритету за рішенням КТ), А6 (рядок Issue #12), Б4 («Як запустити»), В2 (автори кейсів і виконавець Run 1); Б5 — після перепрогону UI.
+Рецензія 9.1 (Чаплюк Д., 14.12.2026): виправлено А3 (колонка «Вимога»), А4 (приклад повного звіту — 5.4), А5 (позначення пріоритету за рішенням КТ), А6 (рядок Issue #12), Б4 («Як запустити», посилання на README §2–3), В2 (автори кейсів і виконавець Run 1); Б5 — після перепрогону UI.
 Позначка **____** — дані прогону Вігури С. (4.2), ще не внесені в журнал; після внесення числа в розд. 5 і 7 перерахувати з аркуша «Підсумок».
 
 ---
@@ -74,7 +74,7 @@
 
 **Набір спринту 4** (`dossier-v4-automation.md`): 43 юніт-методи JUnit 5 — AvailabilityTest 15, PriceCalculatorTotalTest 10, BookingValidatorTest 7, PriceCalculatorSeasonTest 6, BookingContactsTest 5 (127 запусків разом із параметризованими); 11 UI-сценаріїв Selenium WebDriver на demo; 2 сценарії Selenium IDE. На v1 тести знайшли 6 із 6 закладених дефектів модуля.
 
-**Як запустити** (README, розд. 2–3; структура: `src/main/java` — модуль v1, `src/test/java` — юніт- і UI-тести, `code/modules/staynow/v2` — модуль v2, `docs/sprint5` — протоколи):
+**Як запустити** (команди — README §3 «Запуск тестів»; структура репозиторію — README §2 «Структура репозиторію»: `src/main/java` — модуль v1, `src/test/java` — юніт- і UI-тести, `code/modules/staynow/v2` — модуль v2, `docs/sprint5` — протоколи):
 
 ```bash
 mvn clean test                                   # юніт-тести v1 (UI з тегом ui виключені)
@@ -95,7 +95,7 @@ mvn test -DexcludedGroups=none -Dtest=StayNowHomePageTest,StayNowAdminAuthTest  
 
 **Порівняння по 43 методах** (`surefire-compare.md`): Passed → Passed 30; Failed → Passed 8 (кандидати Verified для BUG-M01, M03, M04, M05); Failed → Failed 4 (BUG-M02, BUG-M06, а також `seasonAndWeekendCombine`, де падають уже рядки листопада); Passed → Failed 1 — `seasonFactorAtBoundaries`, регресійний дефект BUG-M07. Тобто автонабір без змін виявив і чотири виправлення, і два невиправлені дефекти, і одну регресію v2.
 
-**UI.** 8 із 11 сценаріїв зелені. Червоні: `logoutReturnsToLoginPage` — дефект demo Issue #12 (відтворюється); `checkAvailabilityUpdatesRoomLinks` — збій тесту на macOS (очищення поля дати через Ctrl+A), функція demo працює, ручний TC-004 — Passed; `adminLoginOpensDashboard` — не знайдено перелік 101/102/103 у дашборді, причина не встановлена. Обидва останні — збої тестів, не дефекти demo: Чаплюк Д. виправив тестовий код (коміт у main: `Keys.chord(COMMAND, CONTROL, "a")` і `waitRoomsLoaded()`), перепрогін на macOS — ІТ; фінальні цифри UI — після перепрогону.
+**UI.** 8 із 11 сценаріїв зелені. Червоні: `logoutReturnsToLoginPage` — дефект demo Issue #12 (відтворюється); `checkAvailabilityUpdatesRoomLinks` — збій тесту на macOS (очищення поля дати через Ctrl+A), функція demo працює, ручний TC-004 — Passed; `adminLoginOpensDashboard` — не знайдено перелік 101/102/103 у дашборді, причина не встановлена. Обидва останні — збої тестів, не дефекти demo. Виправлення тестового коду (Чаплюк Д.: `Keys.chord(COMMAND, CONTROL, "a")` і `waitRoomsLoaded()`) станом на 15.12.2026 у `main` ще немає; після коміту — перепрогін на macOS (ІТ), і лише тоді фінальні цифри UI. До того TC-004 і TC-023 у журналі лишаються Failed.
 
 ---
 
