@@ -41,7 +41,7 @@ class StayNowAdminAuthTest extends UiTestBase {
         StayNowAdminLoginPage page = new StayNowAdminLoginPage(driver, wait).open();
 
         // act
-        page.login("admin", "password").waitDashboard();
+        page.login("admin", "password").waitDashboard().waitRoomsLoaded();
 
         // assert (ОР TC-023: завантажено розділ керування номерами з переліком номерів —
         // перелік 101/102/103 додано за зауваженням ТА п. 3.3; крок «Logout» не дублюється —

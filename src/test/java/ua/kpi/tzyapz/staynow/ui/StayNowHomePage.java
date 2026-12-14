@@ -27,7 +27,8 @@ import java.util.stream.Collectors;
  *    WebDriver-клік по елементах нижче вію порта перехоплюється (ElementClickInterceptedException);
  *    для таких елементів застосовується {@link #clickBelowFold(By)}: scrollIntoView + JS-клік;
  *  - поля дат віджета — react-datepicker (type=text, формат dd/MM/yyyy): значення замінюють
- *    через {@code Ctrl+A} + набір дати, інакше текст дописується у кінець.
+ *    через {@code Keys.chord(COMMAND, CONTROL, "a")} (кросплатформенно: ⌘A на macOS,
+ *    Ctrl+A на Windows/Linux) + набір дати, інакше текст дописується у кінець.
  */
 public class StayNowHomePage {
 
@@ -117,9 +118,9 @@ public class StayNowHomePage {
         String isoCheckIn = checkIn.format(DateTimeFormatter.ISO_DATE);
         String isoCheckOut = checkOut.format(DateTimeFormatter.ISO_DATE);
 
-        checkInField.sendKeys(Keys.CONTROL + "a");
+        checkInField.sendKeys(Keys.chord(Keys.COMMAND, Keys.CONTROL, "a"));
         checkInField.sendKeys(checkIn.format(DISPLAY_DATE));
-        checkOutField.sendKeys(Keys.CONTROL + "a");
+        checkOutField.sendKeys(Keys.chord(Keys.COMMAND, Keys.CONTROL, "a"));
         checkOutField.sendKeys(checkOut.format(DISPLAY_DATE));
 
         clickBelowFold(CHECK_AVAILABILITY_BUTTON);
