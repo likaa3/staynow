@@ -27,8 +27,8 @@ import java.util.stream.Collectors;
  *    WebDriver-клік по елементах нижче вію порта перехоплюється (ElementClickInterceptedException);
  *    для таких елементів застосовується {@link #clickBelowFold(By)}: scrollIntoView + JS-клік;
  *  - поля дат віджета — react-datepicker (type=text, формат dd/MM/yyyy): значення замінюють
- *    через {@code Keys.chord(COMMAND, CONTROL, "a")} (кросплатформенно: ⌘A на macOS,
- *    Ctrl+A на Windows/Linux) + набір дати, інакше текст дописується у кінець.
+ *    через select-all за ОС — ⌘A (macOS) або Ctrl+A (Windows/Linux), ключ визначається
+ *    за os.name — + набір дати, інакше текст дописується у кінець.
  */
 public class StayNowHomePage {
 
@@ -111,25 +111,56 @@ public class StayNowHomePage {
      * оновляться на обрані дати (параметри checkin/checkout — РРРР-ММ-ДД).
      */
     public StayNowHomePage checkAvailability(LocalDate checkIn, LocalDate checkOut) {
-        List<WebElement> inputs = wait.until(
-                ExpectedConditions.numberOfElementsToBe(DATE_INPUTS, 2));
-        WebElement checkInField = inputs.get(0);
-        WebElement checkOutField = inputs.get(1);
         String isoCheckIn = checkIn.format(DateTimeFormatter.ISO_DATE);
         String isoCheckOut = checkOut.format(DateTimeFormatter.ISO_DATE);
 
-        checkInField.sendKeys(Keys.chord(Keys.COMMAND, Keys.CONTROL, "a"));
-        checkInField.sendKeys(checkIn.format(DISPLAY_DATE));
-        checkOutField.sendKeys(Keys.chord(Keys.COMMAND, Keys.CONTROL, "a"));
-        checkOutField.sendKeys(checkOut.format(DISPLAY_DATE));
+        // select-all залежить від ОС: на macOS — ⌘A, на Windows/Linux — Ctrl+A
+        // (натискання обох одразу — не select-all ніде; зауваження КТ 14.12.2026)
+        Keys selectAllKey = System.getProperty("os.name", "").toLowerCase()
+                .startsWith("mac") ? Keys.COMMAND : Keys.CONTROL;
+
+        List<WebElement> inputs = wait.until(
+                ExpectedConditions.numberOfElementsToBe(DATE_INPUTS, 2));
+        fillDateField(inputs.get(0), selectAllKey, checkIn.format(DISPLAY_DATE));
+
+        // ре-пошук полів після можливого ре-рендера віджета (уникнення stale-посилань)
+        List<WebElement> reInputs = wait.until(
+                ExpectedConditions.numberOfElementsToBe(DATE_INPUTS, 2));
+        fillDateField(reInputs.get(1), selectAllKey, checkOut.format(DISPLAY_DATE));
 
         clickBelowFold(CHECK_AVAILABILITY_BUTTON);
-        // перший «Book now» (картка Single) має вести на обрані дати (РРРР-ММ-ДД у параметрах)
-        wait.until(d -> {
-            String href = d.findElement(ROOM_BOOK_LINKS).getAttribute("href");
-            return href.contains("checkin=" + isoCheckIn) && href.contains("checkout=" + isoCheckOut);
-        });
+
+        // перший «Book now» (картка Single) має вести на обрані дати (РРРР-ММ-ДД у параметрах);
+        // при таймауті AssertionError показує фактичний стан — діагностика TC-004
+        try {
+            wait.until(d -> {
+                String href = d.findElement(ROOM_BOOK_LINKS).getAttribute("href");
+                return href.contains("checkin=" + isoCheckIn) && href.contains("checkout=" + isoCheckOut);
+            });
+        } catch (TimeoutException e) {
+            List<WebElement> dateFields = driver.findElements(DATE_INPUTS);
+            String entered = dateFields.size() >= 2
+                    ? "checkIn='" + dateFields.get(0).getAttribute("value") + "', checkOut='"
+                      + dateFields.get(1).getAttribute("value") + "'"
+                    : "(поля дат не знайдено)";
+            String href = driver.findElements(ROOM_BOOK_LINKS).isEmpty()
+                    ? "(посилань «Book now» не знайдено)"
+                    : driver.findElement(ROOM_BOOK_LINKS).getAttribute("href");
+            throw new AssertionError("TC-004: після «Check Availability» перше посилання «Book now» не містить "
+                    + "checkin=" + isoCheckIn + " і checkout=" + isoCheckOut
+                    + "; фактичне посилання: " + href
+                    + "; введені дати: " + entered, e);
+        }
         return this;
+    }
+
+    /** Очищає поле дати (select-all за ОС), вводить дату і фіксує її Enter:
+     *  react-datepicker оновлює внутрішній стан дати лише після Enter або blur,
+     *  тому без Enter «Check Availability» може шукати за старими датами. */
+    private void fillDateField(WebElement field, Keys selectAllKey, String date) {
+        field.sendKeys(Keys.chord(selectAllKey, "a"));
+        field.sendKeys(date);
+        field.sendKeys(Keys.ENTER);
     }
 
     /* ---------- Картки номерів (TC-003) ---------- */
