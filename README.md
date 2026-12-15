@@ -1,6 +1,7 @@
-# qa-staynow — репозиторій автотестів «СтейНау» (Спринт 4)
+# qa-staynow — репозиторій автотестів «СтейНау» (Спринти 4–5)
 
-> Об'єднаний README команди (задача 10.1, Вігура С. КТ; база структури — Чаплюк Д., ІТ/SDET).
+> Об'єднаний README команди: створено у Спринті 4 (задача 10.1, Вігура С. КТ; база структури — Чаплюк Д., ІТ/SDET).
+> Оновлено у Спринті 5: розд. 5 «Дефекти» — статуси після регресії v2 (задача 5.4, Гетьман Є. КТ).
 > Продукт: «СтейНау» (staynow) — бронювання готелів, Варіант А.
 > Demo продукту: https://automationintesting.online
 
@@ -97,26 +98,42 @@ UI-прогони та їх стабільність — `docs/sprint4/ui-stabil
 - `selenium-ide/export/` — чернетка експорту Java JUnit 4 (не збирається Maven) + таблиця замін
   для адаптації до JUnit 5.
 
-## 5. Дефекти (норматив ≥5 із 6) — GitHub Issues
+## 5. Дефекти — GitHub Issues (стан після регресії v2, Спринт 5)
+
+Статуси затвердила КТ Гетьман Є. 14–15.12.2026 коментарями в Issues (задача 5.4). Деталі — `docs/sprint5/defect-verification.md`, `docs/sprint5/defects-regression.md`.
+
+### Дефекти модуля
 
 | ID | Клас.метод | BL | Issue | Статус |
 |---|---|---|---|---|
-| BUG-M01 | `BookingValidator.validate` (ночі=30) | BL-10 | **#7** | підтверджено |
-| BUG-M02 | `BookingValidator.validate` (checkOut замість checkIn) | BL-10 | **#8** | підтверджено |
-| BUG-M03 | `PriceCalculator.isWeekendNight` | BL-30 | **#4** | підтверджено |
-| BUG-M04 | `PriceCalculator.nightPrice` округлення | BL-50 | **#6** | підтверджено |
-| BUG-M05 | `Availability.isAvailable` | BL-70 | #2 | підтверджено |
-| BUG-M06 | `Availability.cancellationFee` | BL-60 | #3 | підтверджено |
+| BUG-M01 | `BookingValidator.validate` (ночі = 30) | BL-10 | #7 | Verified → Closed |
+| BUG-M02 | `BookingValidator.validate` (checkOut замість checkIn) | BL-10 | #8 | Reopened |
+| BUG-M03 | `PriceCalculator.isWeekendNight` | BL-30 | #4 | Verified → Closed |
+| BUG-M04 | `PriceCalculator.nightPrice` округлення | BL-50 | #6 | Verified → Closed |
+| BUG-M05 | `Availability.isAvailable` | BL-70 | #2 | Verified → Closed |
+| BUG-M06 | `Availability.cancellationFee` | BL-60 | #3 | Reopened |
+| BUG-M07 | `PriceCalculator.seasonFactor` (листопад) — регресія v2 | BL-40 | #24 | Open |
 
-> Номери звірено 25.11.2026: #1 — PR інфраструктури, #2 — BUG-M05, #3 — BUG-M06, #4 — BUG-M03
-> (не BUG-M04, як вважалося раніше), #5 — PR `sprint4-qa-lead` (Вігура С., злиття README і
-> протоколу в `main`), #6 — BUG-M04, #7 — BUG-M01, #8 — BUG-M02. Якщо нумерація ще зміститься —
-> правити тут і в заголовках відповідних `BUG-M0x.md`.
+### Дефекти demo
 
-Дефект demo (не модуля): `GET /api/room/{id}` → HTTP 500, сторінка `/reservation/{id}` не
-рендериться; кейси TC-007…TC-019 відкладено до відновлення demo. Issue з міткою `demo` — **#10**.
+| ID | Вимога | Issue | Статус |
+|---|---|---|---|
+| BUG-001 | F-50, F-60 | #10 | Closed (not reproducible) |
+| BUG-002 | F-90 | #13 | Closed (not reproducible) |
+| BUG-003 | GUI-70 | #14 | Open |
+| BUG-004 | F-90 | #15 | Open |
+| BUG-005 | F-130, S-20 | #16 | Closed (not reproducible) |
+| BUG-006 | F-70 | #17 | Open |
+| BUG-007 | F-70 | #18 | Open |
+| BUG-008 | F-70 | #19 | Open |
+| BUG-009 | F-100 | #20 | Closed (not reproducible) |
+| BUG-010 | GUI-20 | #21 | Open |
+| Logout (TC-025) | F-85 | #12 | Open |
+| BUG-011 | GUI-60 | #22 | Open |
+| BUG-012 | F-60 | #23 | Open |
+| BUG-013 | F-120 | #25 | Closed (not reproducible) |
 
-UI-тест `StayNowAdminAuthTest#logoutReturnsToLoginPage` (TC-025) червоний у прогоні з UI — **Issue #12**; це не дефект модуля v1 (деталі — `docs/sprint4/surefire-summary.md`).
+Разом 21 дефект: закрито 9, відкрито 12 (з них 2 Reopened, 1 регресійний).
 
 ## 6. Хто що написав (Спринт 4)
 
