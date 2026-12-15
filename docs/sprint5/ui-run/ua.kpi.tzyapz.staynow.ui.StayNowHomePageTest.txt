@@ -1,0 +1,20 @@
+-------------------------------------------------------------------------------
+Test set: ua.kpi.tzyapz.staynow.ui.StayNowHomePageTest
+-------------------------------------------------------------------------------
+Tests run: 7, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 33.96 s <<< FAILURE! -- in ua.kpi.tzyapz.staynow.ui.StayNowHomePageTest
+ua.kpi.tzyapz.staynow.ui.StayNowHomePageTest.checkAvailabilityUpdatesRoomLinks -- Time elapsed: 12.24 s <<< ERROR!
+org.openqa.selenium.TimeoutException: 
+Expected condition failed: waiting for ua.kpi.tzyapz.staynow.ui.StayNowHomePage$$Lambda/0x000000e0013ea000@7ce7e83c (tried for 10 second(s) with 500 milliseconds interval)
+Build info: version: '4.21.0', revision: '79ed462ef4'
+System info: os.name: 'Mac OS X', os.arch: 'aarch64', os.version: '15.3.2', java.version: '27.0.1.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.59 (feb46ee808ab..., userDataDir: /var/folders/sq/t6kpxgt53s1...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:51579}, goog:processID: 7260, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: mac, proxy: Proxy(), se:cdp: ws://localhost:51579/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (Macintosh; Int..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: ccf003a74f4e6b0047e8c07bb2da2021
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:84)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:228)
+	at ua.kpi.tzyapz.staynow.ui.StayNowHomePage.checkAvailability(StayNowHomePage.java:127)
+	at ua.kpi.tzyapz.staynow.ui.StayNowHomePageTest.checkAvailabilityUpdatesRoomLinks(StayNowHomePageTest.java:95)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+

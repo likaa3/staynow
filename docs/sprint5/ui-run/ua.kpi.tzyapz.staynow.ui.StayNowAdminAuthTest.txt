@@ -1,0 +1,96 @@
+-------------------------------------------------------------------------------
+Test set: ua.kpi.tzyapz.staynow.ui.StayNowAdminAuthTest
+-------------------------------------------------------------------------------
+Tests run: 4, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 12.52 s <<< FAILURE! -- in ua.kpi.tzyapz.staynow.ui.StayNowAdminAuthTest
+ua.kpi.tzyapz.staynow.ui.StayNowAdminAuthTest.logoutReturnsToLoginPage -- Time elapsed: 3.001 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: F-85/TC-025: після Logout очікується сторінка входу /admin, фактично: https://automationintesting.online/ ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+	at ua.kpi.tzyapz.staynow.ui.StayNowAdminAuthTest.logoutReturnsToLoginPage(StayNowAdminAuthTest.java:109)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+
+ua.kpi.tzyapz.staynow.ui.StayNowAdminAuthTest.adminLoginOpensDashboard -- Time elapsed: 1.764 s <<< FAILURE!
+org.opentest4j.MultipleFailuresError: 
+Multiple Failures (1 failure)
+	org.opentest4j.AssertionFailedError: перелік номерів 101/102/103 у дашборді: Restful Booker Platform Demo
+Rooms
+Report
+Branding
+Messages 1
+Front Page
+Logout
+Room #
+Type
+Accessible
+Price
+Room details
+Single
+Twin
+Double
+Family
+Suite
+false
+true
+WiFi
+TV
+Radio
+Refreshments
+Safe
+Views
+Create ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:80)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:44)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:38)
+	at org.junit.jupiter.api.Assertions.assertAll(Assertions.java:2944)
+	at ua.kpi.tzyapz.staynow.ui.StayNowAdminAuthTest.adminLoginOpensDashboard(StayNowAdminAuthTest.java:50)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+	Suppressed: org.opentest4j.AssertionFailedError: перелік номерів 101/102/103 у дашборді: Restful Booker Platform Demo
+Rooms
+Report
+Branding
+Messages 1
+Front Page
+Logout
+Room #
+Type
+Accessible
+Price
+Room details
+Single
+Twin
+Double
+Family
+Suite
+false
+true
+WiFi
+TV
+Radio
+Refreshments
+Safe
+Views
+Create ==> expected: <true> but was: <false>
+		at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+		at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+		at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+		at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+		at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+		at ua.kpi.tzyapz.staynow.ui.StayNowAdminAuthTest.lambda$adminLoginOpensDashboard$5(StayNowAdminAuthTest.java:57)
+		at org.junit.jupiter.api.AssertAll.lambda$assertAll$0(AssertAll.java:68)
+		at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:214)
+		at java.base/java.util.Spliterators$ArraySpliterator.forEachRemaining(Spliterators.java:1024)
+		at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:570)
+		at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:560)
+		at java.base/java.util.stream.ReduceOps$ReduceOp.evaluateSequential(ReduceOps.java:921)
+		at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:265)
+		at java.base/java.util.stream.ReferencePipeline.collect(ReferencePipeline.java:723)
+		at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:77)
+		... 7 more
+
