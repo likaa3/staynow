@@ -1,0 +1,16 @@
+-------------------------------------------------------------------------------
+Test set: ua.kpi.tzyapz.staynow.ui.StayNowAdminAuthTest
+-------------------------------------------------------------------------------
+Tests run: 4, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 18.75 s <<< FAILURE! -- in ua.kpi.tzyapz.staynow.ui.StayNowAdminAuthTest
+ua.kpi.tzyapz.staynow.ui.StayNowAdminAuthTest.logoutReturnsToLoginPage -- Time elapsed: 3.158 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: F-85/TC-025: після Logout очікується сторінка входу /admin, фактично: https://automationintesting.online/ ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+	at ua.kpi.tzyapz.staynow.ui.StayNowAdminAuthTest.logoutReturnsToLoginPage(StayNowAdminAuthTest.java:109)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+
