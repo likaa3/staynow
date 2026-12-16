@@ -154,12 +154,15 @@ UI-прогони та їх стабільність — `docs/sprint4/ui-stabil
 | BUG-008 | F-70 | #19 | Open |
 | BUG-009 | F-100 | #20 | Closed (not reproducible) |
 | BUG-010 | GUI-20 | #21 | Open |
+| Issue #11 (TC-021/022, С4) | F-70 | #11 | Closed (not reproducible, 28.11.2026) |
 | Logout (TC-025) | F-85 | #12 | Open |
 | BUG-011 | GUI-60 | #22 | Open |
 | BUG-012 | F-60 | #23 | Open |
 | BUG-013 | F-120 | #25 | Closed (not reproducible) |
 
-Разом 21 дефект: закрито 9, відкрито 12 (з них 2 Reopened, 1 регресійний).
+Разом 22 дефекти: закрито 10, відкрито 12 (з них 2 Reopened, 1 регресійний).
+
+Трекер: https://github.com/likaa3/staynow/issues
 
 ## 6. Хто що написав (Спринт 4)
 
