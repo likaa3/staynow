@@ -1,7 +1,7 @@
 # qa-staynow — репозиторій автотестів «СтейНау» (Спринти 4–5)
 
 > Об'єднаний README команди: створено у Спринті 4 (задача 10.1, Вігура С. КТ; база структури — Чаплюк Д., ІТ/SDET).
-> Оновлено у Спринті 5: розд. 5 «Дефекти» — статуси після регресії v2 (задача 5.4, Гетьман Є. КТ).
+> Оновлено у Спринті 5: розд. 2–3 (структура Спринту 5, запуск на v2) і розд. 5 «Дефекти» — статуси після регресії v2 (Гетьман Є. КТ).
 > Продукт: «СтейНау» (staynow) — бронювання готелів, Варіант А.
 > Demo продукту: https://automationintesting.online
 
@@ -44,8 +44,25 @@ qa-staynow/
 │   │       ├── BUG-M04.md                   # PriceCalculator.nightPrice округлення, BL-50 (Чаплюк Д.)
 │   │       ├── BUG-M05.md, BUG-M06.md       # Availability, BL-60/BL-70 (Шкарупа М.)
 │   │       └── attachments/
+│   ├── sprint5/                             # регресія v2 і звіт про якість
+│   │   ├── regression-plan.md               # план регресії, критерії go/no-go К1–К5 (Гетьман Є.)
+│   │   ├── regression-log.xlsx              # журнал регресії, 129 кейсів (Бєлянцева А.)
+│   │   ├── jshell-module-v2.md              # 26 модульних кейсів на v2 (Бєлянцева А.)
+│   │   ├── surefire-v1/, surefire-v2/       # сирі звіти Surefire, mvn clean test 14.12.2026
+│   │   ├── surefire-summary-v2.md, surefire-compare.md  # прогони і порівняння v1 ↔ v2 по методах
+│   │   ├── ui-run/, ui-rerun/, ui-rerun2/   # UI-прогони на demo
+│   │   ├── ui-regression.md                 # UI-регресія (Бєлянцева А.)
+│   │   ├── defect-verification.md           # повторна перевірка дефектів (Бєлянцева А.)
+│   │   ├── defects-regression.md            # нові дефекти С5: BUG-011…013, BUG-M07
+│   │   ├── traceability-matrix.xlsx, metrics.md  # матриця і метрики (Вігура С.)
+│   │   ├── quality-report.docx, .pdf        # звіт про якість (Гетьман Є.)
+│   │   ├── presentation.pdf                 # презентація, 10 слайдів (Гетьман Є.)
+│   │   ├── audit-protocol.md, auditor-opinion.md  # відтворення і висновок аудитора (Шкарупа М.)
+│   │   ├── review-checklist.md              # рецензія звіту (Чаплюк Д.)
+│   │   └── task-board-sprint5.xlsx, retro-semester.md, …
 │   ├── sprint1…sprint3/
 │   └── team/charter.md
+├── code/modules/staynow/v2/                 # модуль v2 (staynow-module 2.0.0) для регресії Спринту 5
 ├── selenium-ide/
 │   ├── staynow.side
 │   └── export/
@@ -75,6 +92,15 @@ mvn test -DexcludedGroups=none -Dheadless=false
 mvn test -Dtest=PriceCalculatorSeasonTest
 mvn clean test                        # чисте збирання «з нуля»
 ```
+
+### Запуск на модулі v2 (Спринт 5)
+
+```bash
+cd code/modules/staynow/v2
+mvn clean test                        # ті самі тести команди на staynow-module 2.0.0
+```
+
+Тести команди беруться без змін із `src/test/java` кореня репозиторію (у `code/modules/staynow/v2/src/test/java` лежить їхня копія). Очікуваний результат на v2 — `Tests run: 129, Failures: 9, Errors: 0`; пояснення кожного падіння — `docs/sprint5/surefire-summary-v2.md` і `docs/sprint5/surefire-compare.md`.
 
 > Команда `mvn test -Dgroups=ui` **не працює** — pom.xml виключає тег `ui` саме через
 > `excludedGroups`, а не `groups`.
