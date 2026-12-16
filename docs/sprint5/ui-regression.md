@@ -45,4 +45,4 @@
 | `StayNowAdminAuthTest#logoutReturnsToLoginPage` | TC-025 | Failed | Failed | дефект demo Issue #12 відтворюється |
 | решта 8 сценаріїв | | Passed | Passed | |
 
-**Фінал UI на v2: 10 Passed, 1 Failed** (TC-025 — дефект demo #12). Журнал (`regression-log.xlsx`, «Підсумок») — WebDriver 10 / 1. Перепрогін на Windows (рецензія 9.1, Б5) — не виконувався.
+**Фінал UI на v2: 10 Passed, 1 Failed** (TC-025 — дефект demo #12). Журнал (`regression-log.xlsx`, «Підсумок») — WebDriver 10 / 1. На Windows UI-набір відтворив аудитор Шкарупа М. 16.12.2026 (задача 9.4; Windows 11, Chrome 158, Temurin JDK 17.0.21.1; `audit-protocol.md`): `Tests run: 11, Failures: 1, Errors: 0` — той самий результат; TC-004 на Windows — Passed (рецензія 9.1, Б5).
